@@ -1,75 +1,106 @@
 # ![CI logo](https://codeinstitute.s3.amazonaws.com/fullstack/ci_logo_small.png)
 
-## Template Instructions
+## Project 1 Healthcare Insurance Cost
 
-Welcome,
+This project explores how personal and geographic factors (such as age, gender, BMI, children, smoking status, and region) influence insurance costs. The aim is to examine patterns and relationships in the data to better understand what drives variations in healthcare charges, using visual exploration and summary insights to explain the findings.
 
-This is the Code Institute student template for the three Data Analytics capstone projects. We have preinstalled all of the tools you need to get started. It's perfectly okay to use this template as the basis for your project submissions. Click the `Use this template` button above to get started.
+## Dataset Content
+* The dataset contains information about people's age, gender, body mass index (BMI), number of children, smoking status, and region within the United States in relation to the medical insurance charges they were charged.
 
-You can safely delete the Template Instructions section of this README.md file and modify the remaining paragraphs for your own project. Please do read the Template Instructions at least once, though! It contains some important information about the IDE and the extensions we use.
+## Business Requirements
+* To understand how different geographical, personal and lifestyle factors affect healthcare insurance costs in the United States, in order to improve cost estimation, support pricing strategies and identify areas of customer risk.
 
-If you are working on the first capstone project, you can also delete `.python-version`, `.slugignore`, `Procfile` and `setup.sh` as they are only required for later dashboard projects. 
+## Hypothesis and how to validate
+**Hypotheses:**
+* People who smoke are likely to have higher medical healthcare insurance charges than those who don’t.
+* Higher BMI may also be linked to increased medical healthcare insurance charges.
+* Medical healthcare insurance charges increase with age.
+* Geographic region may influence medical healthcare insurance charges.
+* Number of children might affect medical healthcare insurance charges.
+* Sex may influence medical healthcare insurance charges.
 
-## How to use this repo
+I will use visualisations like scatter plots, boxplots, bar charts, and heatmaps to compare charges across different groups (for example smokers vs non-smokers, BMI levels, age ranges, and regions) to test the above hypotheses.
 
-1. Use this template to create your GitHub project repo. Click the **Use this template** button, then click **Create a new repository**.
+## Project Plan
+* **Data Collection and Setup**: The dataset was loaded directly into the analysis pipeline via Pandas (`insurance.csv`).
+* **Initial Data Review and Cleaning**: The data was reviewed for duplicates, missing values, and column data types. Missing values were checked and duplicates removed before analysis began.
+* **Exploratory Data Analysis and Visualisation**: Visualisation techniques (scatter plots, boxplots, bar charts, heatmaps, and faceted relplots) were used to explore the data. Chart types were selected based on what best suited the variables being compared and the hypotheses being tested.
 
-1. Copy the URL of your repository to your clipboard.
+## The Rationale to Map the Business Requirements to the Data Visualisations
+The aim of this project was to understand how different factors influence healthcare insurance charges in the United States. Visualisation was the primary tool used to explore patterns, compare groups, and test hypotheses:
 
-1. In VS Code, select **File** -> **Open Folder**.
+- **Are smokers charged more than non-smokers?**
+  - *Visualisations used:* Scatter plots (Age vs Charges hue-coded by smoker status).
+  - *Rationale:* Scatter plots clearly demonstrate the distinct separation in charge tiers between smokers and non-smokers across age ranges.
 
-1. Select your `vscode-projects` folder, then click the **Select Folder** button on Windows, or the **Open** button on Mac.
+- **Does BMI affect medical insurance charges?**
+  - *Visualisations used:* Scatter plots (BMI vs Charges hue-coded by gender) and correlation heatmaps.
+  - *Rationale:* Scatter plots highlight the continuous trend between BMI and overall healthcare costs, showing how higher BMI correlates with increased charges.
 
-1. From the top menu in VS Code, select **Terminal** > **New Terminal** to open a new terminal.
+- **Do charges increase with age?**
+  - *Visualisations used:* Scatter plots and correlation heatmaps.
+  - *Rationale:* Displaying continuous age against charges reveals a steady upward baseline cost trajectory as policyholders grow older.
 
-1. In the terminal, type `git clone` followed by the URL of your GitHub repository. Then hit **Enter**. This command will download all the files in your GitHub repository into your vscode-projects folder.
+- **Does region influence charges?**
+  - *Visualisations used:* Bar charts (mean charges by region) and faceted categorical relplots (`sns.relplot`).
+  - *Rationale:* Comparing average regional charges shows subtle geographical differences, while faceted plots confirm whether demographic drivers behave consistently across regions.
 
-1. In VS Code, select **File** > **Open Folder** again.
+- **Do other demographic factors (like sex and number of children) affect charges?**
+  - *Visualisations used:* Scatter plots and correlation matrix heatmaps.
+  - *Rationale:* Correlation matrices and multi-variable scatter plots show very low correlation scores for gender and number of children, indicating they are weak primary predictors.
 
-1. This time, navigate to and select the folder for the project you just downloaded. Then, click **Select Folder**.
+## Analysis Techniques Used
+Exploratory Data Analysis (EDA) was the primary method for identifying relationships within the dataset.
 
-1. A virtual environment is necessary when working with Python projects to ensure each project's dependencies are kept separate. You need to create your virtual environment, also called a venv, and then activate it whenever you return to your workspace.
-Click the gear icon in the lower left-hand corner of the screen to open the Manage menu and select **Command Palette** to open the VS Code command palette.
+**Methods used:**
+- **Scatter plots:** Used for exploring continuous variables like age and BMI in relation to charges.
+- **Bar charts:** Used for aggregated categorical comparisons, such as mean charges per geographic region.
+- **Correlation Matrix (Heatmap):** Used to compute and visualize linear relationships between numerical attributes and insurance costs.
+- **Faceted Relplots:** Used to break down multi-variable interactions across distinct regional subplots.
 
-1. In the command palette, type: *create environment* and select **Python: Create Environment…**
+## Limitations and Alternative Approaches
+- Variables such as geographic region, number of children, and gender showed minimal direct impact on overall charges, limiting their standalone explanatory value.
+- Without predictive model fitting or feature transformation, insights rely strictly on observational trends and descriptive statistical summaries.
 
-1. Choose **Venv** from the dropdown list.
+## Use of Generative AI Tools
+- **Gemini / ChatGPT:** Used to structure the exploratory code pipeline, assist with markdown formatting, and streamline visualization layouts.
+- **VS Code Copilot:** Used to troubleshoot syntax and accelerate line-by-line coding in Jupyter Notebooks.
 
-1. Choose the Python version you installed earlier. Currently, we recommend Python 3.12.8
+## Ethical and Legal Considerations
+The dataset used in this project is sourced publicly and intended for educational analysis. It does not contain personally identifiable information (PII). 
 
-1. **DO NOT** click the box next to `requirements.txt`; you need to complete additional steps before installing your dependencies. Click **OK**.
+However, because the dataset covers health indicators (BMI, smoking habit, age), applying these insights in real-world settings requires caution to avoid discriminatory pricing or biased insurance underwriting practices.
 
-1. You will see a `.venv` folder appear in the file explorer pane, indicating that the virtual environment has been created.
+## Dashboard Design
+- The project is implemented directly within Jupyter Notebooks (`.ipynb`) in VS Code rather than a standalone dashboard web app. The notebook is structured sequentially with markdown documentation explaining each visual output to serve technical and non-technical stakeholders alike.
 
-1. **Important**: Note that the `.venv` folder is in the `.gitignore` file so that Git won't track it.
+## Development Roadmap
+- **Challenges Faced:**
+  - Choosing the most effective visualization types for complex multi-variable interactions.
+  - Managing dependencies across Pandas, Matplotlib, and Seaborn.
+  - Ensuring clean layout formatting for multi-panel subplot grids in VS Code.
+- **Strategies Used:**
+  - Leveraging Seaborn's structured themes and color palettes for visual clarity.
+  - Iteratively executing notebook cells in VS Code to inspect outputs.
+- **Next Steps:**
+  - Build confidence in advanced statistical hypothesis testing.
+  - Explore interactive dashboard frameworks (e.g., Streamlit).
 
-1. Return to the terminal by clicking on the TERMINAL tab, or click on the **Terminal** menu and choose **New Terminal** if no terminal is currently open.
+## Conclusion
+Through visual and descriptive data analysis of the healthcare insurance dataset, key insights emerged:
+- **Smoking status** is the primary driver of medical insurance charges, causing substantial cost increases regardless of age.
+- **BMI and age** both exhibit strong positive correlations with insurance costs.
+- **Region, gender, and number of children** show minor to negligible direct impacts on overall insurance costs.
 
-1. In the terminal, use the command below to install your dependencies. This may take several minutes.
+The project successfully mapped the dataset to the core business requirements using exploratory visualization techniques in Python.
 
- ```console
- pip3 install -r requirements.txt
- ```
+## Main Data Analysis Libraries
+* **Pandas** - Data manipulation, extraction, and aggregation
+* **NumPy** - Numerical operations
+* **Matplotlib** - Core plotting framework
+* **Seaborn** - Statistical and faceted data visualizations
 
-1. Open the `jupyter_notebooks` directory, and click on the notebook you want to open.
-
-1. Click the **Kernel** button, then choose **Python Environments**.
-
-Note that the kernel says `Python 3.12.8` as it inherits from the venv, so it will be Python-3.12.8 if that is what is installed on your PC. To confirm this, you can use the command below in a notebook code cell.
-
-```console
-! python --version
-```
-
-## Deployment Reminders
-
-* The `.python-version`, `.slugignore`, `Procfile` and `setup.sh` files are necessary only if you are deploying a Streamlit app to Heroku as part of your submission for units 2 and 3. 
-* Set the `.python-version` Python version to a [Heroku-22](https://devcenter.heroku.com/articles/python-support#supported-runtimes) stack, currently supported version that most closely matches what you used in this project.
-* The project can be deployed to Heroku using the following steps.
-
-1. Log in to Heroku and create an App
-2. At the **Deploy** tab, select **GitHub** as the deployment method.
-3. Select your repository name and click **Search**. Once it is found, click **Connect**.
-4. Select the branch you want to deploy, then click **Deploy Branch**.
-5. The deployment process should happen smoothly if all deployment files are fully functional. Click the button **Open App** at the top of the page to access your App.
-6. If the slug size is too large, then add large files not required for the app to the `.slugignore` file.
+## Credits & Acknowledgements
+* Course LMS materials for workflow inspiration and guidance.
+* Generative AI assistants (ChatGPT, Gemini) for code debugging and markdown structuring support.
+* A big thanks to Rory for being helpful.
